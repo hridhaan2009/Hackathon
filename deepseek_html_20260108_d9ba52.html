@@ -1,0 +1,662 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>StudentLife Pro - All-in-One Study Hub</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Open+Sans:wght@400;600&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #4361ee;
+            --secondary: #3a0ca3;
+            --accent: #4cc9f0;
+            --light: #f8f9fa;
+            --dark: #212529;
+            --success: #4bb543;
+            --warning: #ffcc00;
+            --danger: #ff3860;
+        }
+
+        body {
+            font-family: 'Open Sans', sans-serif;
+            line-height: 1.6;
+            color: var(--dark);
+            background-color: #f5f7ff;
+        }
+
+        .container {
+            width: 95%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 15px;
+        }
+
+        header {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            padding: 1.2rem 0;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .header-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .logo i {
+            font-size: 2rem;
+        }
+
+        .logo h1 {
+            font-family: 'Poppins', sans-serif;
+            font-size: 1.8rem;
+            font-weight: 700;
+        }
+
+        .auth-btn {
+            background-color: white;
+            color: var(--primary);
+            border: none;
+            padding: 8px 20px;
+            border-radius: 50px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .auth-btn:hover {
+            background-color: var(--accent);
+            color: white;
+            transform: translateY(-2px);
+        }
+
+        .main-content {
+            padding: 30px 0;
+        }
+
+        .tab-nav {
+            display: flex;
+            background-color: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+            margin-bottom: 25px;
+        }
+
+        .tab-btn {
+            flex: 1;
+            padding: 18px 10px;
+            background: none;
+            border: none;
+            font-family: 'Poppins', sans-serif;
+            font-weight: 600;
+            font-size: 1rem;
+            color: var(--dark);
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+
+        .tab-btn:hover {
+            background-color: rgba(67, 97, 238, 0.08);
+        }
+
+        .tab-btn.active {
+            background-color: var(--primary);
+            color: white;
+        }
+
+        .tab-content {
+            display: none;
+            background-color: white;
+            border-radius: 10px;
+            padding: 30px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+            min-height: 500px;
+            animation: fadeIn 0.5s ease;
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        .section-title {
+            font-family: 'Poppins', sans-serif;
+            font-size: 1.8rem;
+            margin-bottom: 25px;
+            color: var(--secondary);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .section-title i {
+            color: var(--primary);
+        }
+
+        .timer-display {
+            font-size: 5rem;
+            font-weight: 700;
+            font-family: 'Poppins', sans-serif;
+            margin: 20px 0;
+            text-align: center;
+            color: var(--secondary);
+        }
+
+        .timer-btn {
+            background-color: var(--primary);
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            border-radius: 50px;
+            font-family: 'Poppins', sans-serif;
+            font-weight: 600;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin: 10px;
+        }
+
+        .timer-btn:hover {
+            background-color: var(--secondary);
+            transform: translateY(-2px);
+        }
+
+        .flashcard {
+            width: 100%;
+            height: 300px;
+            perspective: 1000px;
+            cursor: pointer;
+            margin: 30px auto;
+            max-width: 500px;
+        }
+
+        .flashcard-inner {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            text-align: center;
+            transition: transform 0.8s;
+            transform-style: preserve-3d;
+        }
+
+        .flashcard.flipped .flashcard-inner {
+            transform: rotateY(180deg);
+        }
+
+        .flashcard-front, .flashcard-back {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            backface-visibility: hidden;
+            border-radius: 15px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 30px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+        }
+
+        .flashcard-front {
+            background-color: white;
+            color: var(--dark);
+            border: 2px solid var(--primary);
+        }
+
+        .flashcard-back {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            transform: rotateY(180deg);
+        }
+
+        .flashcard-text {
+            font-size: 1.8rem;
+            font-weight: 600;
+            margin: 20px 0;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: var(--secondary);
+        }
+
+        .form-group input, .form-group textarea {
+            width: 100%;
+            padding: 12px 15px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            font-family: 'Open Sans', sans-serif;
+            font-size: 1rem;
+        }
+
+        .submit-btn {
+            background-color: var(--primary);
+            color: white;
+            border: none;
+            padding: 14px 30px;
+            border-radius: 8px;
+            font-family: 'Poppins', sans-serif;
+            font-weight: 600;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            width: 100%;
+            justify-content: center;
+        }
+
+        .submit-btn:hover {
+            background-color: var(--secondary);
+            transform: translateY(-2px);
+        }
+
+        .resource-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 20px;
+            margin-top: 20px;
+        }
+
+        .resource-card {
+            background-color: #f8f9ff;
+            border-radius: 10px;
+            padding: 25px;
+            transition: all 0.3s ease;
+            border-left: 4px solid var(--primary);
+        }
+
+        .resource-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+        }
+
+        .resource-card h3 {
+            color: var(--secondary);
+            margin-bottom: 15px;
+            font-family: 'Poppins', sans-serif;
+            font-size: 1.3rem;
+        }
+
+        .resource-list {
+            list-style-type: none;
+        }
+
+        .resource-list li {
+            margin-bottom: 10px;
+            padding-bottom: 10px;
+            border-bottom: 1px dashed #e0e0e0;
+        }
+
+        .resource-link {
+            color: var(--primary);
+            text-decoration: none;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .resource-link:hover {
+            color: var(--secondary);
+            text-decoration: underline;
+        }
+
+        footer {
+            background-color: var(--dark);
+            color: white;
+            padding: 30px 0;
+            margin-top: 50px;
+            text-align: center;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container header-container">
+            <div class="logo">
+                <i class="fas fa-graduation-cap"></i>
+                <h1>StudentLife Pro</h1>
+            </div>
+            <button class="auth-btn" id="authBtn">
+                <i class="fas fa-sign-in-alt"></i> Sign In
+            </button>
+        </div>
+    </header>
+
+    <main class="container main-content">
+        <!-- Tab Navigation -->
+        <nav class="tab-nav">
+            <button class="tab-btn active" data-tab="resources">
+                <i class="fas fa-book"></i> Study Resources
+            </button>
+            <button class="tab-btn" data-tab="study-timer">
+                <i class="fas fa-clock"></i> Study Timer
+            </button>
+            <button class="tab-btn" data-tab="flashcards">
+                <i class="fas fa-layer-group"></i> Flashcards
+            </button>
+        </nav>
+
+        <!-- Resources Tab -->
+        <div class="tab-content active" id="resources">
+            <h2 class="section-title"><i class="fas fa-book-open"></i> AP, SAT & ACT Resources</h2>
+            <div class="resource-grid">
+                <div class="resource-card">
+                    <h3>AP Resources</h3>
+                    <ul class="resource-list">
+                        <li><a href="https://apstudents.collegeboard.org/" target="_blank" class="resource-link"><i class="fas fa-external-link-alt"></i> College Board AP Central</a></li>
+                        <li><a href="https://www.khanacademy.org/" target="_blank" class="resource-link"><i class="fas fa-external-link-alt"></i> Khan Academy AP Courses</a></li>
+                        <li><a href="https://www.youtube.com/c/advancedplacement" target="_blank" class="resource-link"><i class="fas fa-external-link-alt"></i> AP YouTube Channel</a></li>
+                    </ul>
+                </div>
+                <div class="resource-card">
+                    <h3>SAT Resources</h3>
+                    <ul class="resource-list">
+                        <li><a href="https://satsuite.collegeboard.org/sat" target="_blank" class="resource-link"><i class="fas fa-external-link-alt"></i> Official SAT Practice</a></li>
+                        <li><a href="https://www.khanacademy.org/sat" target="_blank" class="resource-link"><i class="fas fa-external-link-alt"></i> Khan Academy SAT Prep</a></li>
+                        <li><a href="https://www.princetonreview.com/college/sat-test-prep" target="_blank" class="resource-link"><i class="fas fa-external-link-alt"></i> Princeton Review SAT Prep</a></li>
+                    </ul>
+                </div>
+                <div class="resource-card">
+                    <h3>ACT Resources</h3>
+                    <ul class="resource-list">
+                        <li><a href="https://www.act.org/" target="_blank" class="resource-link"><i class="fas fa-external-link-alt"></i> Official ACT Website</a></li>
+                        <li><a href="https://www.act.org/content/act/en/products-and-services/the-act/test-preparation.html" target="_blank" class="resource-link"><i class="fas fa-external-link-alt"></i> ACT Test Prep</a></li>
+                        <li><a href="https://www.khanacademy.org/test-prep/act" target="_blank" class="resource-link"><i class="fas fa-external-link-alt"></i> Khan Academy ACT Prep</a></li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- Study Timer Tab -->
+        <div class="tab-content" id="study-timer">
+            <h2 class="section-title"><i class="fas fa-clock"></i> Study Timer</h2>
+            <div style="text-align: center;">
+                <div class="timer-display" id="timeDisplay">25:00</div>
+                <div style="margin-bottom: 30px;">
+                    <button class="timer-btn" id="startTimer">
+                        <i class="fas fa-play"></i> Start
+                    </button>
+                    <button class="timer-btn" id="pauseTimer">
+                        <i class="fas fa-pause"></i> Pause
+                    </button>
+                    <button class="timer-btn" id="resetTimer">
+                        <i class="fas fa-redo"></i> Reset
+                    </button>
+                </div>
+                <div>
+                    <h3 style="color: var(--secondary); margin-bottom: 20px;">Lo-fi Music for Studying</h3>
+                    <div style="display: flex; flex-wrap: wrap; gap: 15px; justify-content: center;">
+                        <a href="https://www.youtube.com/watch?v=jfKfPfyJRdk" target="_blank" style="background-color: #f0f4ff; color: var(--primary); padding: 12px 20px; border-radius: 8px; text-decoration: none; font-weight: 600; transition: all 0.3s ease;">
+                            <i class="fab fa-youtube"></i> Lo-fi Girl Live
+                        </a>
+                        <a href="https://www.youtube.com/watch?v=5qap5aO4i9A" target="_blank" style="background-color: #f0f4ff; color: var(--primary); padding: 12px 20px; border-radius: 8px; text-decoration: none; font-weight: 600; transition: all 0.3s ease;">
+                            <i class="fab fa-youtube"></i> Synthwave Radio
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Flashcards Tab -->
+        <div class="tab-content" id="flashcards">
+            <h2 class="section-title"><i class="fas fa-layer-group"></i> Flashcards</h2>
+            <div style="display: flex; flex-wrap: wrap; gap: 30px;">
+                <div style="flex: 1; min-width: 300px;">
+                    <div class="form-group">
+                        <label for="cardQuestion">Question</label>
+                        <textarea id="cardQuestion" rows="3" placeholder="Enter your question"></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label for="cardAnswer">Answer</label>
+                        <textarea id="cardAnswer" rows="3" placeholder="Enter the answer"></textarea>
+                    </div>
+                    <button class="submit-btn" id="addFlashcard">
+                        <i class="fas fa-plus-circle"></i> Add Flashcard
+                    </button>
+                </div>
+                <div style="flex: 1; min-width: 300px; text-align: center;">
+                    <div class="flashcard" id="previewFlashcard">
+                        <div class="flashcard-inner">
+                            <div class="flashcard-front">
+                                <div class="flashcard-text" id="previewQuestion">Add a flashcard to begin</div>
+                            </div>
+                            <div class="flashcard-back">
+                                <div class="flashcard-text" id="previewAnswer">Answer will appear here</div>
+                            </div>
+                        </div>
+                    </div>
+                    <div style="margin-top: 20px;">
+                        <button class="timer-btn" id="prevCard">
+                            <i class="fas fa-arrow-left"></i> Previous
+                        </button>
+                        <button class="timer-btn" id="nextCard">
+                            Next <i class="fas fa-arrow-right"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>Made with ❤️ for students | Hackathon Project 2023</p>
+        </div>
+    </footer>
+
+    <script>
+        // Tab Switching - SIMPLE VERSION THAT WORKS
+        document.addEventListener('DOMContentLoaded', function() {
+            // Get all tab buttons and contents
+            const tabBtns = document.querySelectorAll('.tab-btn');
+            const tabContents = document.querySelectorAll('.tab-content');
+            
+            // Add click event to each tab button
+            tabBtns.forEach(btn => {
+                btn.addEventListener('click', function() {
+                    // Get which tab to show
+                    const tabId = this.getAttribute('data-tab');
+                    
+                    // Remove active class from all tabs
+                    tabBtns.forEach(b => b.classList.remove('active'));
+                    tabContents.forEach(c => c.classList.remove('active'));
+                    
+                    // Add active class to clicked tab
+                    this.classList.add('active');
+                    
+                    // Show corresponding content
+                    document.getElementById(tabId).classList.add('active');
+                });
+            });
+            
+            // Sign In Button
+            document.getElementById('authBtn').addEventListener('click', function() {
+                if (this.innerHTML.includes('Sign In')) {
+                    this.innerHTML = '<i class="fas fa-user-check"></i> Welcome!';
+                    this.style.backgroundColor = '#4bb543';
+                    alert('Signed in successfully!');
+                } else {
+                    this.innerHTML = '<i class="fas fa-sign-in-alt"></i> Sign In';
+                    this.style.backgroundColor = 'white';
+                }
+            });
+            
+            // Timer Functionality
+            let timerInterval;
+            let timeLeft = 1500; // 25 minutes in seconds
+            let isRunning = false;
+            
+            const timeDisplay = document.getElementById('timeDisplay');
+            const startBtn = document.getElementById('startTimer');
+            const pauseBtn = document.getElementById('pauseTimer');
+            const resetBtn = document.getElementById('resetTimer');
+            
+            function updateTimerDisplay() {
+                const minutes = Math.floor(timeLeft / 60);
+                const seconds = timeLeft % 60;
+                timeDisplay.textContent = `${minutes.toString().padStart(2, '0')}:${seconds.toString().padStart(2, '0')}`;
+            }
+            
+            startBtn.addEventListener('click', function() {
+                if (!isRunning) {
+                    isRunning = true;
+                    timerInterval = setInterval(() => {
+                        timeLeft--;
+                        updateTimerDisplay();
+                        
+                        if (timeLeft <= 0) {
+                            clearInterval(timerInterval);
+                            isRunning = false;
+                            alert('Time\'s up! Take a break!');
+                            // Reset to 25 minutes
+                            timeLeft = 1500;
+                            updateTimerDisplay();
+                        }
+                    }, 1000);
+                }
+            });
+            
+            pauseBtn.addEventListener('click', function() {
+                if (isRunning) {
+                    clearInterval(timerInterval);
+                    isRunning = false;
+                }
+            });
+            
+            resetBtn.addEventListener('click', function() {
+                clearInterval(timerInterval);
+                isRunning = false;
+                timeLeft = 1500;
+                updateTimerDisplay();
+            });
+            
+            // Initialize timer display
+            updateTimerDisplay();
+            
+            // Flashcards Functionality
+            let flashcards = [];
+            let currentCardIndex = 0;
+            
+            const cardQuestionInput = document.getElementById('cardQuestion');
+            const cardAnswerInput = document.getElementById('cardAnswer');
+            const addFlashcardBtn = document.getElementById('addFlashcard');
+            const previewFlashcard = document.getElementById('previewFlashcard');
+            const previewQuestion = document.getElementById('previewQuestion');
+            const previewAnswer = document.getElementById('previewAnswer');
+            const prevCardBtn = document.getElementById('prevCard');
+            const nextCardBtn = document.getElementById('nextCard');
+            
+            // Add some sample flashcards
+            flashcards = [
+                { question: "What is the capital of France?", answer: "Paris" },
+                { question: "What is 2 + 2?", answer: "4" }
+            ];
+            
+            function updateFlashcardPreview() {
+                if (flashcards.length > 0) {
+                    const card = flashcards[currentCardIndex];
+                    previewQuestion.textContent = card.question;
+                    previewAnswer.textContent = card.answer;
+                    prevCardBtn.disabled = currentCardIndex === 0;
+                    nextCardBtn.disabled = currentCardIndex === flashcards.length - 1;
+                } else {
+                    previewQuestion.textContent = "Add a flashcard to begin";
+                    previewAnswer.textContent = "Answer will appear here";
+                    prevCardBtn.disabled = true;
+                    nextCardBtn.disabled = true;
+                }
+                // Reset to front view
+                previewFlashcard.classList.remove('flipped');
+            }
+            
+            // Add new flashcard
+            addFlashcardBtn.addEventListener('click', function() {
+                const question = cardQuestionInput.value.trim();
+                const answer = cardAnswerInput.value.trim();
+                
+                if (question && answer) {
+                    flashcards.push({ question, answer });
+                    currentCardIndex = flashcards.length - 1;
+                    
+                    // Clear inputs
+                    cardQuestionInput.value = '';
+                    cardAnswerInput.value = '';
+                    
+                    updateFlashcardPreview();
+                    alert('Flashcard added!');
+                } else {
+                    alert('Please enter both question and answer');
+                }
+            });
+            
+            // Flip flashcard on click
+            previewFlashcard.addEventListener('click', function() {
+                if (flashcards.length > 0) {
+                    this.classList.toggle('flipped');
+                }
+            });
+            
+            // Navigate flashcards
+            prevCardBtn.addEventListener('click', function() {
+                if (currentCardIndex > 0) {
+                    currentCardIndex--;
+                    updateFlashcardPreview();
+                }
+            });
+            
+            nextCardBtn.addEventListener('click', function() {
+                if (currentCardIndex < flashcards.length - 1) {
+                    currentCardIndex++;
+                    updateFlashcardPreview();
+                }
+            });
+            
+            // Initialize flashcards
+            updateFlashcardPreview();
+            
+            console.log('Website loaded successfully!');
+        });
+    </script>
+</body>
+</html>
